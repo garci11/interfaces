@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.text.Font?>
+
+<VBox spacing="20.0" xmlns="http://javafx.com/javafx/17" 
+      xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.restaurante.gestioncomandas.controlador.SeleccionMesaController"
+      style="-fx-background-color: #f5f5f5;">
+    
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
+    </padding>
+    
+    <!-- Encabezado -->
+    <HBox alignment="CENTER_LEFT" spacing="20.0">
+        <Label text="Selección de Mesa">
+            <font>
+                <Font name="System Bold" size="22.0"/>
+            </font>
+        </Label>
+        <Label fx:id="lblCamarero" text="Camarero: [Nombre]">
+            <font>
+                <Font size="14.0"/>
+            </font>
+        </Label>
+    </HBox>
+    
+    <!-- Mesas de Sala -->
+    <VBox spacing="10.0" style="-fx-background-color: white; -fx-padding: 20; -fx-background-radius: 10;">
+        <Label text="Mesas de Sala (12)">
+            <font>
+                <Font name="System Bold" size="16.0"/>
+            </font>
+        </Label>
+        
+        <GridPane fx:id="gridSala" hgap="10.0" vgap="10.0">
+            <!-- Las mesas se crearán dinámicamente en el controlador -->
+        </GridPane>
+    </VBox>
+    
+    <!-- Mesas de Terraza -->
+    <VBox spacing="10.0" style="-fx-background-color: white; -fx-padding: 20; -fx-background-radius: 10;">
+        <Label text="Mesas de Terraza (6)">
+            <font>
+                <Font name="System Bold" size="16.0"/>
+            </font>
+        </Label>
+        
+        <GridPane fx:id="gridTerraza" hgap="10.0" vgap="10.0">
+            <!-- Las mesas se crearán dinámicamente en el controlador -->
+        </GridPane>
+    </VBox>
+    
+    <!-- Botón Cerrar Sesión -->
+    <HBox alignment="CENTER_RIGHT">
+        <Button text="Cerrar Sesión" onAction="#handleCerrarSesion"
+                style="-fx-background-color: #f44336; -fx-text-fill: white; -fx-font-size: 12px;"/>
+    </HBox>
+    
+</VBox>

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox spacing="20.0" xmlns="http://javafx.com/javafx/17" 
+      xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.restaurante.gestioncomandas.controlador.SeleccionComensalController"
+      style="-fx-background-color: #f5f5f5;">
+    
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
+    </padding>
+    
+    <!-- Encabezado -->
+    <VBox spacing="5.0">
+        <Label text="Selección de Comensal">
+            <font>
+                <Font name="System Bold" size="22.0"/>
+            </font>
+        </Label>
+        <HBox spacing="15.0">
+            <Label fx:id="lblMesa" text="Mesa: [Número]">
+                <font>
+                    <Font size="14.0"/>
+                </font>
+            </Label>
+            <Label fx:id="lblComensales" text="Comensales configurados: 0/4">
+                <font>
+                    <Font size="14.0"/>
+                </font>
+            </Label>
+        </HBox>
+    </VBox>
+    
+    <!-- Lista de Comensales -->
+    <VBox spacing="10.0" VBox.vgrow="ALWAYS" 
+          style="-fx-background-color: white; -fx-padding: 20; -fx-background-radius: 10;">
+        <Label text="Seleccione un comensal para configurar su pedido:">
+            <font>
+                <Font size="14.0"/>
+            </font>
+        </Label>
+        
+        <ListView fx:id="listComensales" prefHeight="300.0">
+            <!-- Los comensales se agregarán dinámicamente -->
+        </ListView>
+        
+        <Label text="Nota: Los comensales con ✓ ya tienen su pedido configurado" 
+               style="-fx-text-fill: #666;"/>
+    </VBox>
+    
+    <!-- Botones de Acción -->
+    <HBox spacing="15.0" alignment="CENTER">
+        <Button text="Cancelar Pedido" onAction="#handleCancelar"
+                prefWidth="150.0" prefHeight="40.0"
+                style="-fx-background-color: #f44336; -fx-text-fill: white; -fx-font-size: 14px;"/>
+        
+        <Button fx:id="btnSiguiente" text="Siguiente" onAction="#handleSiguiente"
+                prefWidth="150.0" prefHeight="40.0"
+                style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold;"/>
+        
+        <Button text="Ver Resumen" onAction="#handleVerResumen"
+                prefWidth="150.0" prefHeight="40.0"
+                style="-fx-background-color: #2196F3; -fx-text-fill: white; -fx-font-size: 14px;"/>
+    </HBox>
+    
+</VBox>

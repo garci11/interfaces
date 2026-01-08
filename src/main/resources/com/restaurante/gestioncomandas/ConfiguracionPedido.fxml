@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.text.Font?>
+
+<VBox spacing="20.0" xmlns="http://javafx.com/javafx/17" 
+      xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.restaurante.gestioncomandas.controlador.ConfiguracionPedidoController"
+      style="-fx-background-color: #f5f5f5;">
+    
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
+    </padding>
+    
+    <!-- Encabezado -->
+    <VBox spacing="5.0">
+        <Label text="Configuración del Pedido">
+            <font>
+                <Font name="System Bold" size="22.0"/>
+            </font>
+        </Label>
+        <HBox spacing="15.0">
+            <Label fx:id="lblMesa" text="Mesa: [Número]">
+                <font>
+                    <Font size="14.0"/>
+                </font>
+            </Label>
+            <Label fx:id="lblComensal" text="Comensal: [Número]">
+                <font>
+                    <Font size="14.0"/>
+                </font>
+            </Label>
+        </HBox>
+    </VBox>
+    
+    <!-- Sección Comida -->
+    <VBox spacing="10.0" style="-fx-background-color: white; -fx-padding: 20; -fx-background-radius: 10;">
+        <Label text="Seleccione la Comida:">
+            <font>
+                <Font name="System Bold" size="16.0"/>
+            </font>
+        </Label>
+        <ComboBox fx:id="cmbComida" prefWidth="400.0" promptText="Elija un plato..."/>
+        <Label fx:id="lblPrecioComida" text="Precio: 0.00€" style="-fx-text-fill: #666;"/>
+    </VBox>
+    
+    <!-- Sección Bebida -->
+    <VBox spacing="10.0" style="-fx-background-color: white; -fx-padding: 20; -fx-background-radius: 10;">
+        <Label text="Seleccione la Bebida:">
+            <font>
+                <Font name="System Bold" size="16.0"/>
+            </font>
+        </Label>
+        <ComboBox fx:id="cmbBebida" prefWidth="400.0" promptText="Elija una bebida..."/>
+        <Label fx:id="lblPrecioBebida" text="Precio: 0.00€" style="-fx-text-fill: #666;"/>
+    </VBox>
+    
+    <!-- Sección Forma de Pago -->
+    <VBox spacing="10.0" style="-fx-background-color: white; -fx-padding: 20; -fx-background-radius: 10;">
+        <Label text="Forma de Pago:">
+            <font>
+                <Font name="System Bold" size="16.0"/>
+            </font>
+        </Label>
+        
+        <fx:define>
+            <ToggleGroup fx:id="grupoPago"/>
+        </fx:define>
+        
+        <HBox spacing="20.0">
+            <RadioButton text="Efectivo" toggleGroup="$grupoPago" fx:id="rbEfectivo" selected="true"/>
+            <RadioButton text="Tarjeta" toggleGroup="$grupoPago" fx:id="rbTarjeta"/>
+            <RadioButton text="Mixto" toggleGroup="$grupoPago" fx:id="rbMixto"/>
+        </HBox>
+    </VBox>
+    
+    <!-- Total -->
+    <HBox alignment="CENTER_RIGHT" spacing="10.0">
+        <Label text="Total del Pedido:">
+            <font>
+                <Font name="System Bold" size="16.0"/>
+            </font>
+        </Label>
+        <Label fx:id="lblTotal" text="0.00€" style="-fx-text-fill: #4CAF50;">
+            <font>
+                <Font name="System Bold" size="18.0"/>
+            </font>
+        </Label>
+    </HBox>
+    
+    <!-- Mensaje de Error -->
+    <Label fx:id="lblError" textFill="RED" visible="false"/>
+    
+    <!-- Botones de Acción -->
+    <HBox spacing="15.0" alignment="CENTER">
+        <Button text="Volver" onAction="#handleVolver"
+                prefWidth="150.0" prefHeight="40.0"
+                style="-fx-background-color: #9E9E9E; -fx-text-fill: white; -fx-font-size: 14px;"/>
+        
+        <Button fx:id="btnGuardar" text="Guardar Pedido" onAction="#handleGuardar"
+                prefWidth="150.0" prefHeight="40.0"
+                style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold;"/>
+    </HBox>
+    
+</VBox>

@@ -1,0 +1,8 @@
+com\restaurante\gestioncomandas\modelo\Comanda.class
+com\restaurante\gestioncomandas\controlador\SeleccionComensalController.class
+com\restaurante\gestioncomandas\controlador\ResumenComandaController.class
+com\restaurante\gestioncomandas\controlador\SeleccionMesaController.class
+com\restaurante\gestioncomandas\App.class
+com\restaurante\gestioncomandas\controlador\ConfiguracionPedidoController.class
+com\restaurante\gestioncomandas\controlador\LoginController.class
+com\restaurante\gestioncomandas\modelo\Comanda$PedidoComensal.class
